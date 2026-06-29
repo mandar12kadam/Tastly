@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TASTLY — About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/about.css">
+    <style>
+        /* ════════════════════════════════════════════════════════
+   TASTLY — About Page  (about.css)
+   Aesthetic: Warm editorial / food-magazine
+   Fonts: Playfair Display + DM Sans  (loaded in HTML)
+════════════════════════════════════════════════════════ */
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <a href="home.html" style="text-decoration:none;color:inherit;">
+                <div class="logo-mini">
+                    <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini">
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span></a>
+                <a href="about.html" class="nav-item active-nav"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by recipe or ingredient..."
+                        autocomplete="off">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link" title="Favorites">
+                        ❤️ Favorites <span id="favBadge" class="fav-badge">0</span>
+                    </a>
+                    <a href="profile.html" class="profile-btn" title="Profile">👨‍💼</a>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="about-page">
+
+                    <!-- ── Hero ──────────────────────────────────── -->
+                    <div class="about-hero">
+                        <div class="hero-bg-about"></div>
+                        <div class="hero-inner">
+                            <span class="hero-eyebrow">Our Story</span>
+                            <h1 class="hero-title">About <em>TASTLY</em></h1>
+                            <p class="hero-tagline">Discover quick, healthy recipes and build meals that fit your life.
+                            </p>
+                        </div>
+                        <div class="hero-scroll-hint">↓</div>
+                    </div>
+
+                    <!-- ── Mission ────────────────────────────────── -->
+                    <div class="mission-band">
+                        <div class="mission-inner">
+                            <div class="mission-label">Mission</div>
+                            <p class="mission-text">
+                                TASTLY is dedicated to making healthy eating <strong>simple, accessible, and
+                                    enjoyable</strong>.
+                                We believe that good food doesn't have to take hours to prepare. Our mission is to
+                                empower
+                                people to cook fast, eat well, and build sustainable habits that work for their
+                                lifestyle.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ── Features ───────────────────────────────── -->
+                    <div class="section-wrap">
+                        <div class="section-label-row">
+                            <span class="section-label">What We Offer</span>
+                            <div class="section-rule"></div>
+                        </div>
+                        <h2 class="section-title">Everything you need<br><em>in one place</em></h2>
+
+                        <div class="features-grid">
+                            <div class="feat-card" style="--delay:.05s">
+                                <div class="feat-icon">⚡</div>
+                                <h3>Quick Recipes</h3>
+                                <p>Delicious, ready-in-15–30-minutes recipes that don't compromise on taste or
+                                    nutrition.</p>
+                            </div>
+                            <div class="feat-card" style="--delay:.1s">
+                                <div class="feat-icon">🎯</div>
+                                <h3>Personalised Meal Plans</h3>
+                                <p>Create custom meal plans tailored to your dietary preferences and fitness goals.</p>
+                            </div>
+                            <div class="feat-card" style="--delay:.15s">
+                                <div class="feat-icon">❤️</div>
+                                <h3>Favourites & Bookmarks</h3>
+                                <p>Save your favourite recipes and access them anytime from your personalised
+                                    collection.</p>
+                            </div>
+                            <div class="feat-card" style="--delay:.2s">
+                                <div class="feat-icon">💪</div>
+                                <h3>Fitness Integration</h3>
+                                <p>Align your recipes and meal plans with your fitness and health goals.</p>
+                            </div>
+                            <div class="feat-card" style="--delay:.25s">
+                                <div class="feat-icon">💰</div>
+                                <h3>Budget Tracking</h3>
+                                <p>Find recipes that fit your budget and plan meals cost-effectively.</p>
+                            </div>
+                            <div class="feat-card" style="--delay:.3s">
+                                <div class="feat-icon">🥕</div>
+                                <h3>Smart Ingredients</h3>
+                                <p>Explore ingredients, understand their nutrition, and discover new ways to use them.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Why TASTLY ──────────────────────────────── -->
+                    <div class="why-band">
+                        <div class="why-inner">
+                            <div class="section-label-row">
+                                <span class="section-label light">Why Choose Us</span>
+                                <div class="section-rule light"></div>
+                            </div>
+                            <h2 class="section-title light">Built around <em>your</em> lifestyle</h2>
+
+                            <ul class="benefits-list">
+                                <li>
+                                    <span class="benefit-check">✓</span>
+                                    <div>
+                                        <strong>Time-Efficient</strong>
+                                        <p>Most recipes are ready in 15–30 minutes, perfect for busy lifestyles.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="benefit-check">✓</span>
+                                    <div>
+                                        <strong>Healthy &amp; Balanced</strong>
+                                        <p>All recipes focus on nutrition without sacrificing flavour.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="benefit-check">✓</span>
+                                    <div>
+                                        <strong>Flexible Diets</strong>
+                                        <p>Full support for vegetarian and non-vegetarian preferences.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="benefit-check">✓</span>
+                                    <div>
+                                        <strong>User-Friendly</strong>
+                                        <p>Intuitive interface makes planning and cooking effortless.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="benefit-check">✓</span>
+                                    <div>
+                                        <strong>Personalised Experience</strong>
+                                        <p>Your profile, favourites, and meal plans are saved securely.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="benefit-check">✓</span>
+                                    <div>
+                                        <strong>Free to Use</strong>
+                                        <p>Access all recipes and tools without hidden fees.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ── How It Works ────────────────────────────── -->
+                    <div class="section-wrap">
+                        <div class="section-label-row">
+                            <span class="section-label">How It Works</span>
+                            <div class="section-rule"></div>
+                        </div>
+                        <h2 class="section-title">Get started in<br><em>five simple steps</em></h2>
+
+                        <div class="steps-track">
+                            <div class="steps-line"></div>
+                            <div class="step-item" style="--delay:.05s">
+                                <div class="step-node">1</div>
+                                <div class="step-body">
+                                    <h3>Sign Up &amp; Create Profile</h3>
+                                    <p>Create a free account and set your diet preferences.</p>
+                                </div>
+                            </div>
+                            <div class="step-item" style="--delay:.12s">
+                                <div class="step-node">2</div>
+                                <div class="step-body">
+                                    <h3>Explore Recipes</h3>
+                                    <p>Browse through our collection of quick and healthy recipes.</p>
+                                </div>
+                            </div>
+                            <div class="step-item" style="--delay:.19s">
+                                <div class="step-node">3</div>
+                                <div class="step-body">
+                                    <h3>Save Favourites</h3>
+                                    <p>Bookmark recipes you love for easy access later.</p>
+                                </div>
+                            </div>
+                            <div class="step-item" style="--delay:.26s">
+                                <div class="step-node">4</div>
+                                <div class="step-body">
+                                    <h3>Plan Your Meals</h3>
+                                    <p>Create personalised meal plans and organise your cooking schedule.</p>
+                                </div>
+                            </div>
+                            <div class="step-item" style="--delay:.33s">
+                                <div class="step-node">5</div>
+                                <div class="step-body">
+                                    <h3>Cook &amp; Enjoy</h3>
+                                    <p>Follow the recipes and enjoy delicious, healthy meals at home.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── CTA strip ───────────────────────────────── -->
+                    <div class="cta-strip">
+                        <p class="cta-text">Ready to eat well?</p>
+                        <a href="quick.html" class="cta-btn">Get Started</a>
+                    </div>
+
+                </div><!-- /.about-page -->
+            </section>
+
+
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+
+</body>
+
+</html>

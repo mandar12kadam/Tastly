@@ -1,0 +1,328 @@
+/* Ingredients page styles */
+/* Main container for the ingredients area */
+#ingredientsArea {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e9e1d6;
+    box-shadow: 0 6px 18px rgba(11,10,8,0.03);
+}
+
+.meal-title {
+    font-size: 20px;
+    color: #6f4f2e;
+    margin: 0 0 14px 0;
+    font-weight: 700;
+}
+
+/* Ingredient list: a responsive grid of item tiles */
+.ingredients-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 18px;
+}
+
+.ingredients-list li {
+    background: #fbf7f2;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #5d4733;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #f0e8df;
+}
+
+.ingredients-list li strong { color:#3f2e1f; font-weight:700; }
+
+/* Right-side small action area (optional) */
+.ingredient-actions { display:flex; gap:8px; align-items:center; }
+.ingredient-actions .small-btn {
+    background:#8b6f47; color:#fff; border-radius:8px; padding:6px 8px; font-size:13px; text-decoration:none; display:inline-block;
+}
+
+.search-inline { margin-top: 12px; }
+
+/* Empty note style */
+.empty-note { color: #9d8560; padding: 12px 0; }
+
+/* Responsive tweaks */
+@media (max-width: 700px) {
+    .ingredients-list { grid-template-columns: 1fr; }
+    #ingredientsArea { padding: 16px; }
+    .meal-title { font-size: 18px; }
+}
+
+/* --- Moved from css/styles.css: Ingredients Page --- */
+.ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.ingredient-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e8dfd4;
+    text-align: center;
+}
+
+.ingredient-image {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.ingredient-card h4 {
+    font-size: 14px;
+    color: #8b6f47;
+    margin-bottom: 5px;
+}
+
+.ingredient-meta {
+    font-size: 12px;
+    color: #9d8560;
+    margin-bottom: 10px;
+}
+
+.ingredient-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.status-badge {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.status-badge.available {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-badge.not-available {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.checkmark {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.add-btn {
+    background-color: #8b6f47;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.recipe-use {
+    font-size: 11px;
+    color: #9d8560;
+    margin-top: 8px;
+}
+
+.suggestions-panel {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e8dfd4;
+}
+
+.suggestions-panel h4 {
+    color: #8b6f47;
+    margin-bottom: 15px;
+}
+
+.suggestion-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.suggestion-item .icon {
+    font-size: 24px;
+}
+
+.suggestion-item p {
+    font-size: 12px;
+    color: #6b5744;
+}
+
+.suggestion-item strong {
+    color: #8b6f47;
+}
+
+/* Ingredient Swap */
+.swap-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.swap-filter {
+    padding: 8px 16px;
+    background-color: #faf6f0;
+    border: 1px solid #d4c5b9;
+    border-radius: 20px;
+    color: #8b6f47;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.swap-filter.active {
+    background-color: #8b6f47;
+    color: white;
+}
+
+.swap-cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.swap-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #d4c5b9;
+    text-align: center;
+    min-width: 150px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.swap-card.active {
+    border-color: #8b6f47;
+    background-color: #f9f5f0;
+}
+
+.swap-image {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.swap-card h4 {
+    font-size: 13px;
+    color: #8b6f47;
+}
+
+.swap-arrow {
+    color: #9d8560;
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: #e8dfd4;
+    color: #8b6f47;
+    border-radius: 4px;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.tag.featured {
+    background-color: #ffd54f;
+    color: #8b6f47;
+}
+
+.swap-results-section {
+    margin-bottom: 30px;
+}
+
+.swap-results-section h3 {
+    font-size: 18px;
+    color: #8b6f47;
+    margin-bottom: 15px;
+}
+
+.swap-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.swap-result {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e8dfd4;
+    text-align: center;
+}
+
+.swap-result.highlight {
+    border-color: #8b6f47;
+    background-color: #f9f5f0;
+}
+
+.result-image {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.swap-result h5 {
+    font-size: 12px;
+    color: #8b6f47;
+    margin-bottom: 8px;
+}
+
+.result-meta {
+    font-size: 10px;
+    color: #9d8560;
+}
+
+.suggested-swaps {
+    margin-bottom: 30px;
+}
+
+.suggested-swaps h3 {
+    font-size: 18px;
+    color: #8b6f47;
+    margin-bottom: 15px;
+}
+
+.suggested-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.suggested-item {
+    text-align: center;
+    cursor: pointer;
+}
+
+.suggested-item img {
+    width: 100%;
+    height: 100px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+.suggested-item p {
+    font-size: 12px;
+    color: #8b6f47;
+}
+
+/* End moved ingredients block */

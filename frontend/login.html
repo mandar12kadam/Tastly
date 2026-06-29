@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY - Log In</title>
+    <link rel="stylesheet" href="css/auth.css">
+
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-form">
+            <div class="logo-section">
+                <a href="main.html"
+                    style="text-decoration: none; color: inherit; display:flex; flex-direction:column; align-items:center; gap:4px;">
+                    <img src="../images/logo.png" alt="TASTLY" class="site-logo">
+                </a>
+            </div>
+
+            <h2>Log In</h2>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="login-btn">Log In</button>
+                <p style="text-align: center; margin-top: 15px; font-size: 13px; color: #9d8560;">Don't have an account?
+                    <a href="signup.html" style="color: #8b6f47; text-decoration: none; font-weight: 500;">Sign Up</a>
+                </p>
+            </form>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 12px; color: #9d8560;"><a href="home.html"
+                    style="color: #8b6f47; text-decoration: none; font-weight: 500;">Continue as Guest</a></p>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

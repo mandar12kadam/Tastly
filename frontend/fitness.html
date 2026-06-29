@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY - Fitness</title>
+    <link rel="stylesheet" href="css/home.css">
+
+    <link rel="stylesheet" href="css/fitness.css">
+    <style>
+        /* ══════════════════════════════════════════════════════════
+   css/fitness.css
+   Fitness page styles. Extends css/styles.css.
+   Uses the same CSS variables: --bg-1, --bg-2, --accent-1,
+   --accent-2, --muted, --muted-2, --text, --card, --radius.
+══════════════════════════════════════════════════════════ */
+
+        /* ── Page heading row ─────────────────────────────────── */
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar">
+            <a href="home.html" style="text-decoration:none;color:inherit;">
+                <div class="logo-mini">
+                    <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini">
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item active"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span></a>
+                <a href="about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <!-- ══ MAIN ══ -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by recipe or ingredient..."
+                        autocomplete="off">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link" title="Favorites">
+                        ❤️ Favorites <span id="favBadge" class="fav-badge">0</span>
+                    </a>
+                    <a href="profile.html" class="profile-btn" title="Profile">👨‍💼</a>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <section class="content-area">
+
+                <!-- Page heading row -->
+                <div class="fit-toprow">
+                    <div>
+                        <h2 class="fit-page-h2">Fitness <span class="fit-em">&amp; Nutrition</span></h2>
+                        <p class="muted">Track workouts, pair meals with your goals, and monitor calories.</p>
+                    </div>
+                    <!--<div class="fit-api-pill" id="apiPill">
+                        <span class="fit-api-dot" id="apiDot"></span>
+                        <span id="apiPillText">Connecting…</span>
+                    </div>-->
+                </div>
+
+                <!-- Stats strip — shown after plan generated -->
+                <div class="fit-stats-strip hidden" id="statsStrip">
+                    <div class="fit-stat-card">
+                        <div class="fsc-icon">🔥</div>
+                        <div class="fsc-val" id="statBmr">—</div>
+                        <div class="fsc-label">BMR (kcal)</div>
+                    </div>
+                    <div class="fit-stat-card">
+                        <div class="fsc-icon">⚡</div>
+                        <div class="fsc-val" id="statTdee">—</div>
+                        <div class="fsc-label">TDEE (kcal)</div>
+                    </div>
+                    <div class="fit-stat-card fit-stat-accent">
+                        <div class="fsc-icon">🎯</div>
+                        <div class="fsc-val" id="statTarget">—</div>
+                        <div class="fsc-label">Daily Target</div>
+                    </div>
+                    <div class="fit-stat-card">
+                        <div class="fsc-icon">📅</div>
+                        <div class="fsc-val" id="statWeeks">—</div>
+                        <div class="fsc-label">Est. Weeks</div>
+                    </div>
+                    <div class="fit-stat-card">
+                        <div class="fsc-icon">📊</div>
+                        <div class="fsc-val" id="statBmi">—</div>
+                        <div class="fsc-label">BMI</div>
+                    </div>
+                </div>
+
+                <!-- Two-column grid -->
+                <div class="fit-grid">
+
+                    <!-- LEFT -->
+                    <div class="fit-col">
+
+                        <!-- ── PLAN FORM ── -->
+                        <div class="fitness-planner">
+                            <div class="fit-panel-head">
+                                <h3>🎯 Reach Your Goal</h3>
+                                <span class="fit-saved-badge hidden" id="savedBadge">✓ Saved to profile</span>
+                            </div>
+                            <p>Enter your details — we'll calculate a safe calorie plan and workout schedule.</p>
+
+                            <form id="fitnessForm" class="fitness-form">
+
+                                <div class="fit-form-row2">
+                                    <div class="fit-form-field">
+                                        <label>Sex</label>
+                                        <select id="sex" class="fit-ctrl">
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="fit-form-field">
+                                        <label>Age</label>
+                                        <input class="fit-ctrl" type="number" id="age" min="10" max="120"
+                                            placeholder="e.g. 25" required>
+                                    </div>
+                                </div>
+
+                                <div class="fit-form-row2">
+                                    <div class="fit-form-field">
+                                        <label>Current Weight (kg)</label>
+                                        <input class="fit-ctrl" type="number" id="currentWeight" min="20" step="0.1"
+                                            placeholder="e.g. 75" required>
+                                    </div>
+                                    <div class="fit-form-field">
+                                        <label>Height (cm)</label>
+                                        <input class="fit-ctrl" type="number" id="height" min="100" max="250"
+                                            placeholder="e.g. 172" required>
+                                    </div>
+                                </div>
+
+                                <div class="fit-form-row2">
+                                    <div class="fit-form-field">
+                                        <label>Desired Weight (kg)</label>
+                                        <input class="fit-ctrl" type="number" id="desiredWeight" min="20" step="0.1"
+                                            placeholder="e.g. 68" required>
+                                    </div>
+                                    <div class="fit-form-field">
+                                        <label>Timeframe <span class="fit-opt">(weeks, optional)</span></label>
+                                        <input class="fit-ctrl" type="number" id="weeks" min="1"
+                                            placeholder="Leave blank = auto">
+                                    </div>
+                                </div>
+
+                                <div class="fit-form-field">
+                                    <label>Activity Level</label>
+                                    <select class="fit-ctrl" id="activity">
+                                        <option value="1.2">🪑 Sedentary (desk job, no exercise)</option>
+                                        <option value="1.375">🚶 Light (1–3 days/week)</option>
+                                        <option value="1.55" selected>🏃 Moderate (3–5 days/week)</option>
+                                        <option value="1.725">🔥 Active (6–7 days/week)</option>
+                                        <option value="1.9">⚡ Very Active (physical job + training)</option>
+                                    </select>
+                                </div>
+
+                                <div class="fit-form-field">
+                                    <label>Goal</label>
+                                    <div class="fit-goal-row">
+                                        <label class="fit-goal-chip">
+                                            <input type="radio" name="goal" value="lose" checked>
+                                            <span>🏹 Lose Weight</span>
+                                        </label>
+                                        <label class="fit-goal-chip">
+                                            <input type="radio" name="goal" value="maintain">
+                                            <span>⚖️ Maintain</span>
+                                        </label>
+                                        <label class="fit-goal-chip">
+                                            <input type="radio" name="goal" value="gain">
+                                            <span>💪 Gain Muscle</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="view-btn fit-submit" id="submitBtn">Generate My Plan
+                                    →</button>
+
+                            </form>
+
+                            <!-- Result box -->
+                            <div id="fitnessResult" class="fitness-result hidden" aria-live="polite"></div>
+                        </div>
+
+                        <!-- ── CALORIE LOG ── -->
+                        <div class="fit-panel-box">
+                            <div class="fit-panel-head">
+                                <h3>🍽️ Today's Calorie Log</h3>
+                                <span class="fit-date-badge" id="calDateBadge"></span>
+                            </div>
+
+                            <div class="fit-cal-stats">
+                                <div class="fit-cal-stat">
+                                    <div class="fit-cal-label">Target</div>
+                                    <div class="fit-cal-val" id="calTarget">—</div>
+                                </div>
+                                <div class="fit-cal-stat">
+                                    <div class="fit-cal-label">Consumed</div>
+                                    <div class="fit-cal-val fit-green" id="calConsumed">0</div>
+                                </div>
+                                <div class="fit-cal-stat">
+                                    <div class="fit-cal-label">Remaining</div>
+                                    <div class="fit-cal-val" id="calRemaining">—</div>
+                                </div>
+                            </div>
+
+                            <div class="fit-progress-track">
+                                <div class="fit-progress-fill" id="calFill" style="width:0%"></div>
+                            </div>
+                            <div class="fit-progress-labels">
+                                <span>0 kcal</span>
+                                <span id="calFillMax"></span>
+                            </div>
+
+                            <div class="fit-add-row">
+                                <input class="fit-ctrl" type="text" id="foodName" placeholder="Food (e.g. Banana)"
+                                    style="flex:2">
+                                <input class="fit-ctrl" type="number" id="foodCal" placeholder="kcal" min="1"
+                                    style="flex:1">
+                                <button class="fit-add-btn" onclick="addFood()">+ Add</button>
+                            </div>
+                            <div class="fit-food-log" id="foodLog"></div>
+                        </div>
+
+                    </div><!-- /fit-col left -->
+
+                    <!-- RIGHT -->
+                    <div class="fit-col">
+
+                        <!-- ── TODAY'S WORKOUT ── -->
+                        <div class="fit-panel-box">
+                            <div class="fit-panel-head">
+                                <h3>🏋️ Today's Workout</h3>
+                                <span class="fit-date-badge" id="wkDayBadge"></span>
+                            </div>
+                            <div id="workoutContent">
+                                <p class="fit-hint">Generate your plan to see today's workout ↑</p>
+                            </div>
+                            <div class="fit-log-bar hidden" id="logBar">
+                                <button class="fit-log-btn" id="logBtn" onclick="logWorkout()">✓ Mark as Done</button>
+                                <span class="fit-log-msg" id="logMsg"></span>
+                            </div>
+                        </div>
+
+                        <!-- ── MEAL SUGGESTIONS ── -->
+                        <div class="fit-panel-box">
+                            <div class="fit-panel-head">
+                                <h3>🥗 Meal Suggestions</h3>
+                                <a href="quick.html" class="fit-link">See all →</a>
+                            </div>
+                            <div id="mealList">
+                                <p class="fit-hint">Generate your plan to get meal suggestions ↑</p>
+                            </div>
+                        </div>
+
+                        <!-- ── WORKOUT HISTORY ── -->
+                        <div class="fit-panel-box">
+                            <div class="fit-panel-head">
+                                <h3>📈 Workout History</h3>
+                                <button class="fit-link" onclick="loadHistory()">↻ Refresh</button>
+                            </div>
+                            <div id="historyList" class="history-list">
+                                <p class="fit-hint">No workouts logged yet.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /fit-col right -->
+                </div><!-- /fit-grid -->
+
+            </section>
+
+
+        </main>
+    </div>
+
+    <!-- ══ SCRIPT ══ -->
+    <script src="js/fitness.js"></script>
+    <script src="js/common.js"></script>
+</body>
+
+</html>

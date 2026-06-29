@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY - Sign Up</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="logo-section">
+            <a href="admin.html"
+                style="text-decoration: none; color: inherit; display:flex; flex-direction:column; align-items:center; gap:8px;">
+                <img src="../images/logo.png" alt="TASTLY" class="site-logo" style="width:150px; height:auto;">
+            </a>
+        </div>
+
+        <div class="login-form">
+            <h2>Admin Login</h2>
+
+            <form id="signupForm">
+                <div class=" form-group">
+                    <input type="email" id="adminEmail" placeholder="Admin Email">
+                </div>
+
+
+                <div class="form-group">
+                    <input type="password" id="adminPass" placeholder="Password">
+                </div>
+                <button type="button" class="login-btn" onclick="adminLogin()">Login</button>
+
+
+
+
+            </form>
+
+            <!-- Facebook signup removed -->
+
+        </div>
+    </div>
+
+    <script>
+
+        function adminLogin() {
+            const email = document.getElementById("adminEmail").value;
+            const pass = document.getElementById("adminPass").value;
+
+            if (email === "admin@tastly.com" && pass === "Admin@123") {
+                localStorage.setItem("isAdmin", "true");
+                window.location.href = "admin.html";
+            } else {
+                alert("Not authorized");
+            }
+        }
+    </script>
+</body>
+
+</html>

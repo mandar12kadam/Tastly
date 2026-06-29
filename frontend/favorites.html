@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY — Favourites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Same CSS as quick.html — all layout/card/modal styles already here -->
+    <link rel="stylesheet" href="css/quick.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar">
+            <a href="home.html" class="logo-mini">
+                <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini"
+                    onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\'logo-fallback\'>🥗</span>'">
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span></a>
+                <a href="about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <!-- ══ MAIN ══ -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search your favourites..." autocomplete="off">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link">
+                        ❤️ Favorites <span id="favBadge" class="fav-badge">0</span>
+                    </a>
+                    <a href="profile.html" class="profile-btn">👨‍💼</a>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="page-header">
+                    <h1>My <em>Favourites</em></h1>
+                    <p>Your saved recipes — ready whenever you are.</p>
+                </div>
+
+                <!-- Cards grid — same class as quick.html -->
+                <div class="recipes-list" id="recipesGrid">
+                    <div class="loader-state">
+                        <div class="spinner"></div>
+                        <div>Loading your favourites…</div>
+                    </div>
+                </div>
+            </section>
+
+
+        </main>
+    </div>
+
+    <!-- ══ RECIPE MODAL — identical to quick.html ══ -->
+    <div id="recipeModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">×</button>
+            <div id="modalImgWrap"></div>
+            <div class="modal-body">
+                <h2 id="modalName"></h2>
+                <div class="modal-meta" id="modalMeta"></div>
+                <h3>Ingredients</h3>
+                <ul class="ingredient-list" id="modalIngredients"></ul>
+                <h3>Instructions</h3>
+                <ol class="instruction-list" id="modalInstructions"></ol>
+                <button class="modal-fav-btn active" id="modalRemoveBtn">❤️ Remove from Favourites</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/favorites.js"></script>
+    <script src="js/common.js"></script>
+</body>
+
+</html>

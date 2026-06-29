@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- ─── INLINE STYLES (replaces css/styles.css + css/home.css for self-contained file) ─── -->
+
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <!-- ── Cursor badge ── -->
+    <div id="cursor-badge">
+        <span class="dot"></span>
+        VIEW RECIPE
+        <span class="dot"></span>
+    </div>
+
+    <div class="app-container">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar">
+            <a href="main.html" style="text-decoration:none;color:inherit;">
+                <div class="logo-mini">
+                    <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini"
+                        onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\'logo-text-fallback\'>🥗</span>'">
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item active"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span></a>
+                <a href="about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <!-- ══ MAIN ══ -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by recipe or ingredient..."
+                        autocomplete="off">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link" title="Favorites">
+                        ❤️ Favorites <span id="favBadge" class="fav-badge">0</span>
+                    </a>
+                    <a href="profile.html" class="profile-btn" title="Profile">👨‍💼</a>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <section class="content-area" id="contentArea">
+
+                <!-- ─── HERO ─── -->
+                <div class="hero">
+                    <div class="hero-inner">
+                        <div class="hero-text">
+                            <div class="hero-eyebrow">
+                                <span class="hero-eyebrow-dot"></span>
+                                Healthy Eating, Simplified
+                            </div>
+                            <h1>Cook <em>Fast.</em><br>Eat Well.</h1>
+                            <p>Discover quick, healthy recipes and build meals that fit your life — ready in 15–30
+                                minutes.</p>
+                            <div class="hero-ctas">
+                                <a class="hero-cta" href="quick.html">Explore Quick Recipes →</a>
+                                <a class="hero-ghost" href="meal-plans.html">See Meal Plans</a>
+                            </div>
+
+                        </div>
+                        <div class="hero-decor">
+                            <img src="images/healthybowl.jpg" alt="Healthy bowl"
+                                onerror="this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80'">
+                            <div class="hero-float-card">
+                                <div class="float-card-label">Today's Pick</div>
+                                <div class="float-card-value">Protein Salad Bowl</div>
+                                <div class="float-card-pill">⚡ 20 min · 480 kcal</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ─── QUICK STATS STRIP ─── -->
+
+
+                <!-- ─── FEATURED CAROUSEL ─── -->
+                <div class="featured-section">
+                    <div class="section-header">
+                        <h3>✦ <span>Featured</span> This Week</h3>
+                        <a href="quick.html" class="section-link">All Recipes →</a>
+                    </div>
+                    <div class="carousel">
+                        <button class="carousel-nav prev" id="carouselPrev" aria-label="Previous">‹</button>
+                        <div class="carousel-track" id="carouselTrack">
+                            <div class="slide" onclick="openRecipeModal('protein-salad')">
+                                <img src="../images/proteinbowl.jpg" alt="Protein Salad" class="hover-img"
+                                    onerror="this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=560&q=75'">
+                                <div class="slide-info">
+                                    <div class="slide-name">Protein Salad Bowl</div>
+                                    <div class="slide-meta">High Protein · 480 kcal · 20 min</div>
+                                </div>
+                            </div>
+                            <div class="slide" onclick="openRecipeModal('breakfast-bowl')">
+                                <img src="../images/Sunrise Bowl.png" alt="Breakfast Bowl" class="hover-img"
+                                    onerror="this.src='https://source.unsplash.com/800x800/?oatmeal,breakfast,bowl'">
+                                <div class="slide-info">
+                                    <div class="slide-name">Sunrise Breakfast Bowl</div>
+                                    <div class="slide-meta">Energy Boost · 340 kcal · 10 min</div>
+                                </div>
+                            </div>
+                            <div class="slide" onclick="openRecipeModal('taco-wraps')">
+                                <img src="../images/Taco.jfif" alt="Taco Wraps" class="hover-img"
+                                    onerror="this.src='https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=560&q=75'">
+                                <div class="slide-info">
+                                    <div class="slide-name">Spicy Taco Wraps</div>
+                                    <div class="slide-meta">Popular · 420 kcal · 15 min</div>
+                                </div>
+                            </div>
+                            <div class="slide" onclick="openRecipeModal('quick-pasta')">
+                                <img src="../images/pasta.jpg" alt="Quick Pasta" class="hover-img"
+                                    onerror="this.src='https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=560&q=75'">
+                                <div class="slide-info">
+                                    <div class="slide-name">Quick Pasta Primavera</div>
+                                    <div class="slide-meta">Classic · 490 kcal · 15 min</div>
+                                </div>
+                            </div>
+                            <div class="slide" onclick="openRecipeModal('matcha-latte')">
+                                <img src="../images/icedlatte.jpg" alt="Iced Matcha Latte" class="hover-img"
+                                    onerror="this.src='https://images.unsplash.com/photo-1606914501449-5a96b6ce24ca?w=560&q=75'">
+                                <div class="slide-info">
+                                    <div class="slide-name">Vanilla Iced Matcha Latte</div>
+                                    <div class="slide-meta">Refreshing · 180 kcal · 5 min</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav next" id="carouselNext" aria-label="Next">›</button>
+                    </div>
+                </div>
+
+
+            </section><!-- end .content-area -->
+
+
+
+        </main>
+    </div>
+
+    <!-- ══ RECIPE DETAIL MODAL ══ -->
+    <div id="recipeModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="recipe-detail">
+                <img id="recipeImage" src="" alt="Recipe" class="recipe-detail-image">
+                <h2 id="recipeName"></h2>
+                <p id="recipeMeta" class="recipe-meta"></p>
+                <h3>Ingredients</h3>
+                <ul id="recipeIngredients"></ul>
+                <h3>Instructions</h3>
+                <ol id="recipeInstructions"></ol>
+                <button class="modal-fav-btn" id="modalFavBtn">🤍 Save to Favorites</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/home.js"></script>
+    <script src="js/common.js"></script>
+
+
+</body>
+
+</html>

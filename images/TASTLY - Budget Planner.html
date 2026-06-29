@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- saved from url=(0031)http://127.0.0.1:5500/new6.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY - Budget Planner</title>
+    <link rel="stylesheet" href="./TASTLY - Budget Planner_files/styles.css">
+    <link rel="stylesheet" href="./TASTLY - Budget Planner_files/budget.css">
+<style>
+    @keyframes slideIn {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+</style></head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a href="http://127.0.0.1:5500/home.html" style="text-decoration: none; color: inherit;">
+                <div class="logo-mini">
+                    <img src="./TASTLY - Budget Planner_files/logo.png" alt="TASTLY" class="site-logo-mini">
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="http://127.0.0.1:5500/home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="http://127.0.0.1:5500/quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="http://127.0.0.1:5500/fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="http://127.0.0.1:5500/budget.html" class="nav-item active"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="http://127.0.0.1:5500/meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span><span class="arrow">›</span></a>
+                <a href="http://127.0.0.1:5500/ingredients.html" class="nav-item"><span class="icon">🥕</span><span>Ingredients</span></a>
+                <a href="http://127.0.0.1:5500/about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search recipes or ingredients...">
+                </div>
+                <div class="header-actions">
+                    <a href="http://127.0.0.1:5500/new6.html#my-plan" class="header-link">My Plan</a>
+                    <a href="http://127.0.0.1:5500/new6.html#favorites" class="header-link">Favorites</a>
+                    <a href="http://127.0.0.1:5500/profile.html" class="profile-btn">👨‍💼</a>
+                </div>
+            </header>
+
+            <!-- Auth Banner -->
+            <div id="authBanner" class="auth-banner" style="display:none;">
+                <span id="authBannerMsg">⚠️ You are not logged in. Data will not be saved.</span>
+                <a href="http://127.0.0.1:5500/login.html" class="auth-banner-link">Login →</a>
+            </div>
+
+            <!-- Loading Overlay -->
+
+
+            <section class="content-area">
+                <div class="page-header">
+                    <h1>Budget Planner</h1>
+                    <p>Track meals, expenses, and savings easily — saved to your account</p>
+                    <p id="welcomeUser" style="font-size:13px;color:#8b6f47;margin-top:4px;"></p>
+                </div>
+
+                <!-- Budget Overview -->
+                <div class="budget-overview">
+
+                    <div class="budget-card">
+                        <div class="budget-input" style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+                            <label for="userBudget" style="font-weight:600;color:#8b6f47;">Enter your budget
+                                (INR):</label>
+                            <input id="userBudget" type="number" min="0" step="0.01" placeholder="e.g., 50000" style="padding:8px;border:1px solid #d4c5b9;border-radius:8px;">
+                            <button id="setBudgetBtn" class="view-btn" style="padding:8px 12px;">Set Budget</button>
+                            <button id="clearBudgetBtn" class="view-btn" style="padding:8px 12px;background:#d9534f;border-color:#d43f3a;color:#fff;">Clear
+                                All</button>
+                        </div>
+                        <div class="budget-item">
+                            <label>Total Budget:</label>
+                            <p class="budget-amount" id="totalBudget">₹0.00</p>
+                        </div>
+                        <div class="budget-item">
+                            <label>Amount Spent:</label>
+                            <p class="budget-amount" id="amountSpent">₹0.00</p>
+                        </div>
+                        <div class="budget-item">
+                            <label>Remaining:</label>
+                            <p class="budget-amount" id="amountRemaining">₹0.00</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                            </div>
+                            <p class="progress-text" id="progressText">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense Categories -->
+                <div class="expense-categories">
+                    <h3>Expense Categories</h3>
+                    <div class="categories-grid">
+                        <div class="category-item" data-category="groceries">
+                            <div class="category-icon">🛒</div>
+                            <div class="category-info">
+                                <p>Groceries</p>
+                                <p class="category-amount" id="cat-groceries">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="category-item" data-category="dining">
+                            <div class="category-icon">🍽️</div>
+                            <div class="category-info">
+                                <p>Dining</p>
+                                <p class="category-amount" id="cat-dining">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="category-item" data-category="ingredients">
+                            <div class="category-icon">🍎</div>
+                            <div class="category-info">
+                                <p>Ingredients</p>
+                                <p class="category-amount" id="cat-ingredients">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="category-item" data-category="snacks">
+                            <div class="category-icon">🥞</div>
+                            <div class="category-info">
+                                <p>Snacks</p>
+                                <p class="category-amount" id="cat-snacks">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="category-item" data-category="meal_prep">
+                            <div class="category-icon">⏱️</div>
+                            <div class="category-info">
+                                <p>Meal Prep</p>
+                                <p class="category-amount" id="cat-meal_prep">₹0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Expense -->
+                <div class="add-expense" style="margin-top:20px;">
+                    <h3>Add Expense</h3>
+                    <div style="background:#fff;border:1px solid #e8dfd4;border-radius:12px;padding:18px;">
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                            <select id="expenseCategory" style="padding:8px;border:1px solid #d4c5b9;border-radius:8px;color:#6b4f2f;">
+                                <option value="groceries">🛒 Groceries</option>
+                                <option value="dining">🍽️ Dining</option>
+                                <option value="ingredients">🍎 Ingredients</option>
+                                <option value="snacks">🥞 Snacks</option>
+                                <option value="meal_prep">⏱️ Meal Prep</option>
+                            </select>
+                            <input id="expenseDesc" type="text" placeholder="Description" style="padding:8px;border:1px solid #d4c5b9;border-radius:8px;min-width:200px;">
+                            <input id="expenseAmount" type="number" placeholder="Amount (INR)" min="0" step="0.01" style="padding:8px;border:1px solid #d4c5b9;border-radius:8px;width:140px;">
+                            <button id="addExpenseBtn" class="view-btn" style="padding:8px 14px;">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Expenses -->
+                <div class="recent-expenses" style="margin-top:24px;">
+                    <h3>Recent Expenses</h3>
+                    <div class="expenses-list" id="expensesList"></div>
+                </div>
+            </section>
+
+            <!-- Toast Notification -->
+            <div id="toast" class="toast" style="display:none;"></div>
+
+            <footer class="app-footer">
+                <a href="http://127.0.0.1:5500/about.html">About</a> • <a href="http://127.0.0.1:5500/login.html" id="logoutLink">Logout</a>
+            </footer>
+        </main>
+    </div>
+
+    <script src="./TASTLY - Budget Planner_files/common.js"></script>
+    <script src="./TASTLY - Budget Planner_files/budget.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+<div id="give-freely-root-kkkbiiikppgjdiebcabomlbidfodipjg" class="give-freely-root" data-extension-id="kkkbiiikppgjdiebcabomlbidfodipjg" data-extension-name="Substital: Add subtitles to videos and movies" style="display: block;"><template shadowrootmode="open"></template></div><div class="search-results hidden"></div><container id="my-app-container"></container></body></html>

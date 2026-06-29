@@ -1,0 +1,244 @@
+/* Login / Signup page styles */
+.login-container {
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.logo-section {
+    margin-bottom: 5px;
+}
+
+/* Smaller logo on auth pages */
+.logo-section .site-logo {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+.logo {
+    font-size: 60px;
+    margin-bottom: 10px;
+
+}
+
+.logo-section h1 {
+    font-size: 32px;
+    color: var(--accent-2);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.logo-section p {
+    color: var(--accent-1);
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+.login-form {
+    background: rgba(250,246,240,0.95);
+    border: 2px solid var(--muted-2);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 100%;
+}
+
+.login-form h2 {
+    color: var(--accent-2);
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 90%;
+    padding: 14px 16px;
+    border: 2px solid var(--muted-2);
+    border-radius: 12px;
+    font-size: 16px;
+    color: var(--text);
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.form-group select {
+    width: 97%;
+    padding: 14px 16px;
+    border: 2px solid var(--muted-2);
+    border-radius: 12px;
+    font-size: 16px;
+    color: var(--text);
+    background: #ffffff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.form-group input::placeholder {
+    color: #b8a697;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.08);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #8b6f47; /* Brown */
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: none;
+}
+
+/* Disable hover transform/shadow for clarity — keep color consistent */
+.login-btn:hover {
+    background-color: #6d5a42;
+    transform: none;
+    box-shadow: none;
+}
+
+.login-btn:active {
+    transform: none;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #ffffff;
+    color: #ea4335;
+    border: 2px solid #d4c5b9;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+.google-btn:hover {
+    border-color: currentColor;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(234, 67, 53, 0.1);
+}
+.google-btn:active {
+    transform: translateY(0);
+}
+/* Admin Page Container */
+.admin-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page Title */
+.admin-container h2 {
+    text-align: center;
+    font-size: 28px;
+    color: var(--accent-2);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Card Wrapper (same as login-form feel) */
+.admin-card {
+    background: rgba(250,246,240,0.95);
+    border: 2px solid var(--muted-2);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+/* User Table */
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    color: var(--text);
+}
+
+/* Table Header */
+.user-table thead {
+    background-color: #f2ebe3;
+}
+
+.user-table th {
+    padding: 14px;
+    text-align: left;
+    color: var(--accent-2);
+    font-weight: 600;
+    border-bottom: 2px solid var(--muted-2);
+}
+
+/* Table Rows */
+.user-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--muted-2);
+}
+
+/* Hover effect */
+.user-table tbody tr:hover {
+    background-color: rgba(139, 111, 71, 0.05);
+}
+
+/* Badge (Veg / Non-Veg etc.) */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.badge.veg {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: #2e7d32;
+}
+
+.badge.nonveg {
+    background-color: rgba(244, 67, 54, 0.15);
+    color: #c62828;
+}
+
+/* Action Button */
+.admin-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background-color: #8b6f47;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-btn:hover {
+    background-color: #6d5a42;
+}
+
+.badge.veg {
+    background: #e4f5e6;
+    color: #2e7d32;
+}

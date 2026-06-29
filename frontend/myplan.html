@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Plan - TASTLY</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/myplan.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar">
+            <a href="home.html" style="text-decoration:none;color:inherit;">
+                <div class="logo-mini">
+                    <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini"
+                        onerror="this.style.display='none'">
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal
+                        Plans</span></a>
+
+                <a href="about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <!-- ══ MAIN ══ -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search recipes or ingredients...">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="nav-item active" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link">❤️ Favorites <span id="favBadge"
+                            class="fav-badge">0</span></a>
+                    <a href="profile.html" class="profile-btn">👨‍💼</a>
+                </div>
+            </header>
+
+            <section class="content-area">
+
+                <!-- Page header -->
+                <div class="myplan-toprow">
+                    <div>
+                        <h1>My <span class="myplan-em">Plan</span></h1>
+                        <p>Build your week — add meals day by day, track calories. Everything saves to your account.</p>
+                    </div>
+                    <div id="sessionPill"></div>
+                </div>
+
+                <!-- Week tabs -->
+                <div class="week-tabs-bar" id="weekTabsBar">
+                    <button class="week-tab active" data-week="1">Week 1</button>
+                    <button class="week-tab" data-week="2">Week 2</button>
+                    <button class="week-tab" data-week="3">Week 3</button>
+                    <button class="week-tab" data-week="4">Week 4</button>
+                </div>
+
+                <!-- Content: form + plan display -->
+                <div class="myplan-grid" id="mainGrid">
+
+                    <!-- LEFT: Add / Edit form -->
+                    <div class="myplan-form-panel" id="formPanel">
+                        <h3 id="formTitle">➕ Add Meal</h3>
+                        <div class="edit-notice" id="editNotice">✏️ Editing existing entry — save to update</div>
+
+                        <div class="form-row">
+                            <label>Week</label>
+                            <select id="fWeek" class="mp-ctrl">
+                                <option value="1">Week 1</option>
+                                <option value="2">Week 2</option>
+                                <option value="3">Week 3</option>
+                                <option value="4">Week 4</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>Day</label>
+                            <select id="fDay" class="mp-ctrl">
+                                <option>Monday</option>
+                                <option>Tuesday</option>
+                                <option>Wednesday</option>
+                                <option>Thursday</option>
+                                <option>Friday</option>
+                                <option>Saturday</option>
+                                <option>Sunday</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>Meal / Time</label>
+                            <input id="fTime" class="mp-ctrl" type="text" placeholder="e.g. Breakfast / 8:00 AM">
+                        </div>
+                        <div class="form-row">
+                            <label>Recipe Name</label>
+                            <input id="fRecipe" class="mp-ctrl" type="text" placeholder="e.g. Masala Oats">
+                        </div>
+                        <div class="form-row">
+                            <label>Calories (kcal) <span class="label-opt">(optional)</span></label>
+                            <div class="kcal-row">
+                                <input id="fKcal" class="mp-ctrl" type="number" min="0" max="9999"
+                                    placeholder="e.g. 320">
+                                <span class="kcal-unit">kcal</span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <label>Notes <span class="label-opt">(optional)</span></label>
+                            <input id="fNotes" class="mp-ctrl" type="text" placeholder="e.g. 2 servings, no salt">
+                        </div>
+
+                        <!-- hidden edit id -->
+                        <input type="hidden" id="fEditId" value="">
+
+                        <div class="form-actions">
+                            <button class="mp-btn mp-btn-primary" id="submitBtn" onclick="submitPlan()">
+                                Add to Plan
+                            </button>
+                            <button class="mp-btn mp-btn-ghost" id="cancelBtn" onclick="cancelEdit()"
+                                style="display:none;">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Week plan display -->
+                    <div id="planDisplay">
+                        <div class="mp-loader" id="loader">
+                            <span class="mp-spinner"></span>
+                            Loading your plan…
+                        </div>
+                    </div>
+
+                </div><!-- /myplan-grid -->
+
+            </section>
+
+
+        </main>
+    </div>
+
+    <div id="mp-toast"></div>
+    <script src="js/myplan.js"></script>
+    <script src="js/common.js"></script>
+</body>
+
+</html>

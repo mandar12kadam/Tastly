@@ -1,0 +1,874 @@
+
+  .fit-toprow {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .fit-page-h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .fit-em {
+            color: var(--accent-2);
+            font-style: italic;
+        }
+
+        /* ── API status pill ─────────────────────────────────── */
+        .fit-api-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 100px;
+            background: rgba(232, 223, 212, 0.6);
+            border: 1px solid var(--muted-2);
+            flex-shrink: 0;
+            color: var(--muted);
+        }
+
+        .fit-api-pill.online {
+            border-color: rgba(76, 175, 125, 0.3);
+            background: rgba(76, 175, 125, 0.07);
+            color: #2e7d5a;
+        }
+
+        .fit-api-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #b8a697;
+            flex-shrink: 0;
+        }
+
+        .fit-api-dot.online {
+            background: #4caf7d;
+            animation: fit-dot-pulse 2s infinite;
+        }
+
+        .fit-api-dot.offline {
+            background: #d9534f;
+        }
+
+        @keyframes fit-dot-pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .35
+            }
+        }
+
+        /* ── Stats strip ─────────────────────────────────────── */
+        .fit-stats-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+            animation: fit-strip-in 0.45s ease both;
+        }
+
+        @keyframes fit-strip-in {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fit-stat-card {
+            background: #fff;
+            border-radius: var(--radius);
+            border: 1px solid var(--muted-2);
+            padding: 16px 12px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .fit-stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .fit-stat-accent {
+            background: linear-gradient(135deg, var(--accent-2), #6b5437);
+            border-color: transparent;
+        }
+
+        .fit-stat-accent .fsc-val,
+        .fit-stat-accent .fsc-label {
+            color: #fff;
+        }
+
+        .fsc-icon {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .fsc-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .fsc-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        /* ── Two column layout ───────────────────────────────── */
+        .fit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .fit-col {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* ── Panel box (right column panels + calorie log) ──── */
+        .fit-panel-box {
+            background: #fff;
+            border-radius: var(--radius);
+            border: 1px solid var(--muted-2);
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Shared panel head: title + date/badge on right */
+        .fit-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .fit-panel-head h3 {
+            color: var(--accent-2);
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .fitness-planner .fit-panel-head h3 {
+            font-size: 17px;
+        }
+
+        .fit-saved-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2e7d5a;
+            background: rgba(76, 175, 125, 0.1);
+            padding: 3px 10px;
+            border-radius: 100px;
+            border: 1px solid rgba(76, 175, 125, 0.25);
+        }
+
+        .fit-date-badge {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--card);
+            padding: 3px 10px;
+            border-radius: 100px;
+            border: 1px solid var(--muted-2);
+        }
+
+        .fit-link,
+        a.fit-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-2);
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s;
+            padding: 0;
+        }
+
+        .fit-link:hover {
+            color: #6b5437;
+        }
+
+        .fit-opt {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--muted);
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        /* ── Fitness form inputs ─────────────────────────────── */
+        .fit-form-row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .fit-form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .fit-form-field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .fit-ctrl {
+            padding: 10px 12px;
+            border: 1.5px solid var(--muted-2);
+            border-radius: 9px;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--bg-1);
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .fit-ctrl:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 3px rgba(201, 165, 102, 0.12);
+            background: #fff;
+        }
+
+        .fit-ctrl::placeholder {
+            color: #c4b5a3;
+        }
+
+        /* Goal chips */
+        .fit-goal-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .fit-goal-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1.5px solid var(--muted-2);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            background: var(--bg-1);
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .fit-goal-chip input[type="radio"] {
+            display: none;
+        }
+
+        .fit-goal-chip:has(input:checked) {
+            background: var(--accent-2);
+            color: #fff;
+            border-color: var(--accent-2);
+            box-shadow: 0 3px 10px rgba(139, 111, 71, 0.22);
+        }
+
+        .fit-goal-chip:hover {
+            border-color: var(--accent-2);
+            color: var(--accent-2);
+        }
+
+        .fit-goal-chip:has(input:checked):hover {
+            color: #fff;
+        }
+
+        /* Submit button — reuses .view-btn from styles.css + additions */
+        .fit-submit {
+            width: 100%;
+            margin-top: 4px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-2), #6b5437);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 6px 18px rgba(107, 84, 55, 0.26);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .fit-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(107, 84, 55, 0.34);
+        }
+
+        .fit-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* ── Result box ─────────────────────────────────────── */
+        .fitness-result {
+            margin-top: 14px;
+            background: var(--bg-1);
+            border: 1px solid var(--muted-2);
+            border-radius: var(--radius);
+            padding: 16px;
+            animation: fit-result-in 0.35s ease both;
+        }
+
+        @keyframes fit-result-in {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .result-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-bottom: 12px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--muted-2);
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-row span {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .result-row strong {
+            color: var(--text);
+            text-align: right;
+        }
+
+        .result-row strong em {
+            color: var(--muted);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .result-highlight {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent-2) !important;
+        }
+
+        .result-tip {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.65;
+            background: rgba(201, 165, 102, 0.07);
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-1);
+        }
+
+        .result-tip strong {
+            color: var(--accent-2);
+        }
+
+        /* ── Calorie tracker ─────────────────────────────────── */
+        .fit-cal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .fit-cal-stat {
+            background: var(--bg-1);
+            border: 1px solid var(--muted-2);
+            border-radius: 9px;
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .fit-cal-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .fit-cal-val {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .fit-green {
+            color: #4caf7d !important;
+        }
+
+        /* Progress bar */
+        .fit-progress-track {
+            height: 8px;
+            background: var(--muted-2);
+            border-radius: 100px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .fit-progress-fill {
+            height: 100%;
+            border-radius: 100px;
+            background: #4caf7d;
+            transition: width 0.5s ease, background 0.3s;
+        }
+
+        .fit-progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        /* Add food row */
+        .fit-add-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .fit-add-btn {
+            padding: 10px 16px;
+            background: var(--accent-2);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .fit-add-btn:hover {
+            background: #6b5437;
+            transform: translateY(-1px);
+        }
+
+        /* Food log rows */
+        .fit-food-log {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .fit-food-log::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .fit-food-log::-webkit-scrollbar-thumb {
+            background: var(--muted-2);
+            border-radius: 4px;
+        }
+
+        .fit-food-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--bg-1);
+            border: 1px solid var(--muted-2);
+            border-radius: 8px;
+            font-size: 13px;
+            animation: fit-entry-in 0.3s ease both;
+        }
+
+        @keyframes fit-entry-in {
+            from {
+                opacity: 0;
+                transform: translateX(-8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .fit-food-name {
+            flex: 1;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .fit-food-cal {
+            color: var(--accent-2);
+            font-weight: 700;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .fit-food-del {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .fit-food-del:hover {
+            color: #d9534f;
+        }
+
+        /* ── Workout card ─────────────────────────────────────── */
+        .workout-type-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            background: rgba(201, 165, 102, 0.13);
+            color: var(--accent-2);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 100px;
+            border: 1px solid rgba(139, 111, 71, 0.14);
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .exercise-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .exercise-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text);
+            padding: 8px 10px;
+            background: var(--bg-1);
+            border: 1px solid var(--muted-2);
+            border-radius: 8px;
+            transition: background 0.18s, transform 0.15s;
+        }
+
+        .exercise-list li:hover {
+            background: var(--muted-2);
+            transform: translateX(3px);
+        }
+
+        .ex-dot {
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--accent-1);
+        }
+
+        /* Log workout bar */
+        .fit-log-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 14px;
+            margin-top: 10px;
+            border-top: 1px solid var(--muted-2);
+        }
+
+        .fit-log-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4caf7d, #3a9a66);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 12px rgba(76, 175, 125, 0.25);
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+
+        .fit-log-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 125, 0.32);
+        }
+
+        .fit-log-btn:disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .fit-log-btn.done {
+            background: linear-gradient(135deg, var(--muted), #7a6555);
+            box-shadow: none;
+        }
+
+        .fit-log-msg {
+            font-size: 12px;
+            color: #4caf7d;
+            font-weight: 600;
+        }
+
+        /* ── Meal suggestions ─────────────────────────────────── */
+        .fit-meal-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--bg-1);
+            border: 1px solid var(--muted-2);
+            border-radius: 9px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .fit-meal-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .fit-meal-row:hover {
+            background: var(--muted-2);
+            transform: translateX(3px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .fit-meal-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .fit-meal-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .fit-meal-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .fit-meal-meta {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .fit-meal-tag {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-2);
+            background: rgba(201, 165, 102, 0.1);
+            padding: 3px 9px;
+            border-radius: 100px;
+            white-space: nowrap;
+            border: 1px solid rgba(139, 111, 71, 0.12);
+        }
+
+        /* ── Workout history ─────────────────────────────────── */
+        /* .history-list and .history-item already defined in styles.css — we extend only */
+        .history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            animation: fit-entry-in 0.35s ease both;
+        }
+
+        .fit-hist-pill {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-2);
+            background: rgba(201, 165, 102, 0.1);
+            padding: 3px 9px;
+            border-radius: 100px;
+            border: 1px solid rgba(139, 111, 71, 0.12);
+            white-space: nowrap;
+        }
+
+        /* ── Empty / hint text ───────────────────────────────── */
+        .fit-hint {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 16px 0;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ── Responsive ──────────────────────────────────────── */
+        @media (max-width: 1100px) {
+            .fit-stats-strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .fit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .fit-stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .fit-form-row2 {
+                grid-template-columns: 1fr;
+            }
+
+            .fit-cal-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .fit-toprow {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fit-stats-strip {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .fit-goal-row {
+                flex-direction: column;
+            }
+
+            .fit-goal-chip {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+		.hidden {
+    display: none !important;
+}
+
+/* Fitness page specific styles */
+.fitness-planner {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e8dfd4;
+    margin-bottom: 20px;
+}
+
+.fitness-planner h3 {
+    color: #8b6f47;
+    margin-bottom: 8px;
+}
+
+.fitness-planner p.muted, .fitness-planner p {
+    color: #6b5744;
+    font-size: 14px;
+}
+
+.fitness-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.fitness-form .form-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.fitness-form label {
+    min-width: 160px;
+    font-size: 14px;
+    color: #8b6f47;
+    font-weight: 600;
+}
+
+.fitness-form input[type="number"],
+.fitness-form select {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #d4c5b9;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.fitness-result {
+    margin-top: 12px;
+    background-color: #faf6f0;
+    border: 1px solid #efe6d9;
+    padding: 14px;
+    border-radius: 10px;
+    color: #333;
+}
+
+.fitness-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}

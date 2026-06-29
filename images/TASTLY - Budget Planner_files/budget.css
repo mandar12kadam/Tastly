@@ -1,0 +1,214 @@
+/* Budget page specific styles */
+.budget-overview {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.budget-card {
+    background: #fff;
+    border: 1px solid #e8dfd4;
+    border-radius: 10px;
+    padding: 18px;
+    flex: 1;
+}
+
+.budget-card h4 { color: #8b6f47; margin-bottom: 12px; }
+.budget-amount { font-size: 22px; font-weight: 700; color: #6b4f2f; }
+
+.add-expense-form { display:flex; gap:10px; margin-top:12px; }
+.add-expense-form input, .add-expense-form button { padding:8px 10px; border-radius:8px; border:1px solid #e8dfd4; }
+.add-expense-form button { background:#8b6f47; color:white; border:none; cursor:pointer; }
+
+.expense-list { margin-top:16px; }
+.expense-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px dashed #eee; }
+.expense-item .amount { font-weight:700; color:#6b4f2f; }
+.expense-item .meta { color:#9d8560; font-size:13px; }
+
+.no-expenses { color:#9d8560; padding:18px; text-align:center; }
+
+/* --- Moved from css/styles.css: Budget Page --- */
+.budget-overview {
+    margin-bottom: 30px;
+}
+
+.budget-overview h3 {
+    font-size: 18px;
+    color: #8b6f47;
+    margin-bottom: 15px;
+}
+
+.budget-card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e8dfd4;
+}
+
+.budget-item {
+    margin-bottom: 20px;
+}
+
+.budget-item label {
+    display: block;
+    font-size: 13px;
+    color: #8b6f47;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.budget-amount {
+    font-size: 20px;
+    font-weight: 700;
+    color: #6d5a42;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e8dfd4;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #8b6f47;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #9d8560;
+}
+
+.expense-categories {
+    margin-bottom: 30px;
+}
+
+.expense-categories h3 {
+    font-size: 18px;
+    color: #8b6f47;
+    margin-bottom: 15px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.category-item {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e8dfd4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-icon {
+    font-size: 28px;
+}
+
+.category-info {
+    flex: 1;
+}
+
+.category-info p {
+    font-size: 12px;
+    color: #8b6f47;
+}
+
+.category-amount {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6d5a42;
+}
+
+.recent-expenses {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e8dfd4;
+    margin-bottom: 30px;
+}
+
+.recent-expenses h3 {
+    font-size: 18px;
+    color: #8b6f47;
+    margin-bottom: 15px;
+}
+
+.expenses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.expense-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background-color: #faf6f0;
+    border-radius: 6px;
+}
+
+.expense-icon {
+    font-size: 20px;
+}
+
+.expense-name {
+    flex: 1;
+    font-size: 13px;
+    color: #6b5744;
+}
+
+.expense-date {
+    font-size: 12px;
+    color: #9d8560;
+}
+
+.tips-section {
+    margin-bottom: 30px;
+}
+
+.tips-section h3 {
+    font-size: 18px;
+    color: #8b6f47;
+    margin-bottom: 15px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.tip-card {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e8dfd4;
+    text-align: center;
+}
+
+.tip-icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.tip-card p {
+    font-size: 12px;
+    color: #8b6f47;
+}
+
+.tip-card strong {
+    color: #6d5a42;
+}
+
+/* End moved budget block */

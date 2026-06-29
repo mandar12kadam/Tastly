@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY - Budget Planner</title>
+
+    <link rel="stylesheet" href="css/budget.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<style>
+    /* ══════════════════════════════════════════════════════════
+   css/budget.css
+   Budget Planner page styles.
+   Extends css/styles.css — uses the same CSS variables:
+   --bg-1, --bg-2, --accent-1, --accent-2, --muted,
+   --muted-2, --text, --card, --radius.
+   All $ → ₹ and layout updated.
+══════════════════════════════════════════════════════════ */
+
+    /* ── Page top row ──────────────────────────────────────── */
+</style>
+
+<body>
+    <div class="app-container">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar">
+            <a href="home.html" class="sidebar-logo">
+                <div class="logo-mini">
+                    <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini"
+                        onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\'logo-text-fallback\'>🥗</span>'">
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item active"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span></a>
+                <a href="about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+
+        <!-- ══ MAIN ══ -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by recipe or ingredient..."
+                        autocomplete="off">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link" title="Favorites">
+                        ❤️ Favorites <span id="favBadge" class="fav-badge">0</span>
+                    </a>
+                    <a href="profile.html" class="profile-btn" title="Profile">👨‍💼</a>
+                </div>
+            </header>
+
+            <section class="content-area">
+
+                <!-- ── Page header row ── -->
+                <div class="budget-page-toprow">
+                    <div>
+                        <h1 class="budget-page-h1">Budget <span class="budget-em">Planner</span></h1>
+                        <p class="muted">Track your food spending and stay on budget — saved to your account.</p>
+                    </div>
+                    <!-- <div class="budget-status-pills">
+                        
+                        <div class="bsp-pill" id="loginPill">
+                            <span class="bsp-dot" id="loginDot"></span>
+                            <span id="loginPillText">Checking session…</span>
+                        </div>
+                        
+                        <div class="bsp-pill" id="apiPill">
+                            <span class="bsp-dot" id="apiDot"></span>
+                            <span id="apiPillText">API…</span>
+                        </div>
+                    </div>-->
+                </div>
+
+                <!-- ── GUEST BANNER (shown if not logged in) ── 
+                <div class="budget-guest-banner hidden" id="guestBanner">
+                    <span class="guest-icon">🔒</span>
+                    <div>
+                        <strong>You're not logged in.</strong>
+                        Changes will only be saved locally and lost when you close the browser.
+                        <a href="login.html">Log in</a> to save your budget to your account.
+                    </div>
+                </div>-->
+
+                <!-- ── STATS STRIP ── -->
+                <div class="budget-stats-strip" id="statsStrip">
+                    <div class="bss-card accent">
+                        <div class="bss-icon">💰</div>
+                        <div class="bss-val" id="stripBudget">₹0</div>
+                        <div class="bss-label">Monthly Budget</div>
+                    </div>
+                    <div class="bss-card">
+                        <div class="bss-icon">📤</div>
+                        <div class="bss-val red" id="stripSpent">₹0</div>
+                        <div class="bss-label">Total Spent</div>
+                    </div>
+                    <div class="bss-card">
+                        <div class="bss-icon">💲</div>
+                        <div class="bss-val green" id="stripRemaining">₹0</div>
+                        <div class="bss-label">Remaining</div>
+                    </div>
+                    <div class="bss-card">
+                        <div class="bss-icon">📊</div>
+                        <div class="bss-val" id="stripPct">0%</div>
+                        <div class="bss-label">Used</div>
+                    </div>
+                </div>
+
+                <!-- ── MAIN GRID ── -->
+                <div class="budget-main-grid">
+
+                    <!-- LEFT: set budget + add expense -->
+                    <div class="budget-left">
+
+                        <!-- SET BUDGET -->
+                        <div class="budget-panel">
+                            <div class="budget-panel-head">
+                                <h3>🎯 Set Monthly Budget</h3>
+                                <span class="bph-badge hidden" id="budgetSavedBadge">✓ Saved</span>
+                            </div>
+                            <p class="budget-panel-sub">Enter your food budget for this month. It will be saved to your
+                                profile.</p>
+
+                            <div class="set-budget-row">
+                                <div class="budget-input-wrap">
+                                    <span class="currency-prefix">₹</span>
+                                    <input id="userBudget" type="number" min="0" step="1" placeholder="e.g. 8000"
+                                        class="budget-ctrl budget-ctrl-lg">
+                                </div>
+                                <button class="budget-btn budget-btn-primary" id="setBudgetBtn" onclick="setBudget()">
+                                    Set Budget
+                                </button>
+                                <button class="budget-btn budget-btn-danger" id="clearBudgetBtn"
+                                    onclick="clearBudget()">
+                                    Clear
+                                </button>
+                            </div>
+
+                            <!-- Progress bar -->
+                            <div class="budget-progress-wrap" id="progressWrap" style="display:none;">
+                                <div class="budget-progress-labels">
+                                    <span id="progressLabelLeft">₹0 spent</span>
+                                    <span id="progressLabelRight">₹0 remaining</span>
+                                </div>
+                                <div class="budget-progress-track">
+                                    <div class="budget-progress-fill" id="progressFill" style="width:0%"></div>
+                                </div>
+                                <div class="budget-progress-pct" id="progressPct">0% used</div>
+                            </div>
+                        </div>
+
+                        <!-- ADD EXPENSE -->
+                        <div class="budget-panel">
+                            <div class="budget-panel-head">
+                                <h3>➕ Add Expense</h3>
+                            </div>
+                            <p class="budget-panel-sub">Log what you spent. It'll appear in Recent Expenses below.</p>
+
+                            <div class="add-expense-grid">
+                                <div class="budget-form-field">
+                                    <label>Category</label>
+                                    <select id="expenseCategory" class="budget-ctrl">
+                                        <option value="groceries">🛒 Groceries</option>
+                                        <option value="dining">🍽️ Dining</option>
+                                        <option value="ingredients">🍎 Ingredients</option>
+                                        <option value="snacks">🥞 Snacks</option>
+                                        <option value="meal_prep">⏱️ Meal Prep</option>
+                                    </select>
+                                </div>
+                                <div class="budget-form-field">
+                                    <label>Description</label>
+                                    <input id="expenseDesc" type="text" class="budget-ctrl"
+                                        placeholder="e.g. Weekly vegetables">
+                                </div>
+                                <div class="budget-form-field">
+                                    <label>Amount (₹)</label>
+                                    <div class="budget-input-wrap">
+                                        <span class="currency-prefix">₹</span>
+                                        <input id="expenseAmount" type="number" class="budget-ctrl"
+                                            placeholder="e.g. 350" min="0" step="0.01">
+                                    </div>
+                                </div>
+                                <div class="budget-form-field budget-form-field-btn">
+                                    <button class="budget-btn budget-btn-primary full-w" onclick="addExpense()">
+                                        + Add Expense
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CATEGORY BREAKDOWN -->
+                        <div class="budget-panel">
+                            <div class="budget-panel-head">
+                                <h3>📂 Category Breakdown</h3>
+                            </div>
+                            <div class="categories-grid" id="categoryGrid">
+                                <!-- rendered by JS -->
+                            </div>
+                        </div>
+
+                    </div><!-- /budget-left -->
+
+                    <!-- RIGHT: recent expenses + tips -->
+                    <div class="budget-right">
+
+                        <!-- RECENT EXPENSES -->
+                        <div class="budget-panel">
+                            <div class="budget-panel-head">
+                                <h3>🧾 Recent Expenses</h3>
+                                <button class="budget-link" onclick="loadExpenses()">↻ Refresh</button>
+                            </div>
+                            <div id="expensesList">
+                                <p class="budget-hint">No expenses logged yet.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /budget-right -->
+                </div><!-- /budget-main-grid -->
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ══ SCRIPT ══ -->
+    <script src="js/budget.js"></script>
+
+    <script src="js/common.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TASTLY — Cook Fast. Eat Well.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="CSS/main.css">
+</head>
+
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <img src="../images/logo.png" alt="TASTLY Logo" class="nav-logo-img">
+      <span class="nav-logo-text">TASTLY</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#recipes">Recipes</a></li>
+      <li><a href="#how">How it Works</a></li>
+      <li><a href="#plans">Meal Plans</a></li>
+      <!-- ──  ──<li><a href="frontend/login.html" class="nav-cta">Open App →</a></li> -->
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Healthy eating, simplified
+      </div>
+      <h1 class="hero-title">
+        Cook <em>Fast.</em><br>Eat Well.<br>Live Better.
+      </h1>
+      <p class="hero-sub">Discover quick, nutritious recipes tailored to your fitness goals, diet preference, and budget
+        — all ready in 15–30 minutes.</p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn-primary">Start Cooking <span>→</span></a>
+        <a href="#how" class="btn-ghost">How it works</a>
+      </div>
+      <div class="hero-stats">
+
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card hero-card-1">
+        <div class="card-label">Today's pick</div>
+        <div class="card-value">Protein Salad Bowl</div>
+        <div class="card-sub">High protein · 480 kcal</div>
+        <div class="card-pill">⚡ 20 min</div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=760&q=80" alt="Healthy food bowl"
+        class="hero-img-main" onerror="this.src='../images/healthybowl.jpg'">
+      <div class="hero-card hero-card-2">
+        <div class="card-label">Active users this week</div>
+        <div class="card-avatar-row">
+          <span>👩</span><span>👨</span><span>👩‍🦰</span><span>🧑</span>
+        </div>
+        <div class="card-value" style="margin-top:8px;">+2,400</div>
+        <div class="card-sub">Meals planned today</div>
+      </div>
+    </div>
+
+
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">Quick Recipes</span>
+      <span class="marquee-item">Meal Planning</span>
+      <span class="marquee-item">Budget Friendly</span>
+      <span class="marquee-item">Fitness Goals</span>
+      <span class="marquee-item">Healthy Living</span>
+      <span class="marquee-item">Fresh Ingredients</span>
+      <span class="marquee-item">Personalized Plans</span>
+      <span class="marquee-item">Easy Cooking</span>
+      <span class="marquee-item">Quick Recipes</span>
+      <span class="marquee-item">Meal Planning</span>
+      <span class="marquee-item">Budget Friendly</span>
+      <span class="marquee-item">Fitness Goals</span>
+      <span class="marquee-item">Healthy Living</span>
+      <span class="marquee-item">Fresh Ingredients</span>
+      <span class="marquee-item">Personalized Plans</span>
+      <span class="marquee-item">Easy Cooking</span>
+    </div>
+  </div>
+
+  <!-- ── FEATURES ── -->
+  <section class="features-section" id="features">
+    <div class="features-header">
+      <div class="section-label reveal">Everything you need</div>
+      <h2 class="section-title reveal" data-delay="1">Built around<br><em>your lifestyle</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal" data-delay="1">
+        <span class="feature-num">01</span>
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Quick Recipes</div>
+        <div class="feature-desc">Every recipe is designed to be on your table in 15–30 minutes — no culinary degree
+          required.</div>
+      </div>
+      <div class="feature-card accent reveal" data-delay="2">
+        <span class="feature-num">02</span>
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Personalized Plans</div>
+        <div class="feature-desc">We tailor meal plans to your diet preference, fitness goals, and weekly calorie
+          targets.</div>
+      </div>
+      <div class="feature-card reveal" data-delay="3">
+        <span class="feature-num">03</span>
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Budget Tracking</div>
+        <div class="feature-desc">Set your weekly food budget and track every expense — groceries to dining — in
+          real-time.</div>
+      </div>
+      <div class="feature-card reveal" data-delay="1">
+        <span class="feature-num">04</span>
+        <div class="feature-icon">💪</div>
+        <div class="feature-title">Fitness Integration</div>
+        <div class="feature-desc">Calculate your BMR, set a weight goal, and get a nutrition plan that matches your
+          workout schedule.</div>
+      </div>
+      <div class="feature-card reveal" data-delay="2">
+        <span class="feature-num">05</span>
+        <div class="feature-icon">❤️</div>
+        <div class="feature-title">Favorites & Bookmarks</div>
+        <div class="feature-desc">Save the recipes you love and access your curated collection from any device, any
+          time.</div>
+      </div>
+      <div class="feature-card reveal" data-delay="3">
+        <span class="feature-num">06</span>
+        <div class="feature-icon">🥕</div>
+        <div class="feature-title">Smart Ingredients</div>
+        <div class="feature-desc">Explore ingredients, understand their nutritional value, and discover clever
+          substitutions.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RECIPES ── -->
+  <section class="recipes-section" id="recipes">
+    <div class="recipes-header">
+      <div>
+        <div class="section-label reveal">This week's picks</div>
+        <h2 class="section-title reveal" data-delay="1">Recipes you'll<br><em>actually want</em></h2>
+      </div>
+      <a href="frontend/home.html" class="btn-ghost reveal">View all recipes →</a>
+    </div>
+
+    <div class="recipe-grid">
+      <div class="recipe-item large reveal-left">
+        <div class="recipe-img-wrap">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80" alt="Featured recipe"
+            onerror="this.src='images/proteinbowl.jpg'">
+          <div class="recipe-overlay"></div>
+          <span class="recipe-badge">⭐ Editor's pick</span>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-name">Grilled Chicken & Quinoa Bowl</div>
+          <div class="recipe-meta-row">
+            <span>580 kcal</span><span class="meta-dot"></span>
+            <span>25 min</span><span class="meta-dot"></span>
+            <span>High Protein</span>
+          </div>
+          <a href="home.html" class="recipe-action">View Recipe <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="recipe-item reveal" data-delay="1">
+        <div class="recipe-img-wrap">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Taco Wraps"
+            onerror="this.src='images/Taco.jfif'">
+          <div class="recipe-overlay"></div>
+          <span class="recipe-badge">🌮 Popular</span>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-name">Spicy Taco Wraps</div>
+          <div class="recipe-meta-row"><span>420 kcal</span><span class="meta-dot"></span><span>15 min</span></div>
+          <a href="home.html" class="recipe-action">View →</a>
+        </div>
+      </div>
+
+      <div class="recipe-item reveal" data-delay="2">
+        <div class="recipe-img-wrap">
+          <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&q=80" alt="Breakfast Bowl"
+            onerror="this.src='images/breakfastbowl.jpg'">
+          <div class="recipe-overlay"></div>
+          <span class="recipe-badge">🌅 Breakfast</span>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-name">Sunrise Breakfast Bowl</div>
+          <div class="recipe-meta-row"><span>340 kcal</span><span class="meta-dot"></span><span>10 min</span></div>
+          <a href="home.html" class="recipe-action">View →</a>
+        </div>
+      </div>
+
+      <div class="recipe-item reveal" data-delay="1">
+        <div class="recipe-img-wrap">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=80" alt="Pasta"
+            onerror="this.src='images/spaghetti day.jfif'">
+          <div class="recipe-overlay"></div>
+          <span class="recipe-badge">🍝 Classic</span>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-name">15-Minute Pasta Primavera</div>
+          <div class="recipe-meta-row"><span>490 kcal</span><span class="meta-dot"></span><span>15 min</span></div>
+          <a href="home.html" class="recipe-action">View →</a>
+        </div>
+      </div>
+
+      <div class="recipe-item reveal" data-delay="2">
+        <div class="recipe-img-wrap">
+          <img src="https://images.unsplash.com/photo-1606914501449-5a96b6ce24ca?w=500&q=80" alt="Matcha Latte"
+            onerror="this.src='images/icedlatte.jfif'">
+          <div class="recipe-overlay"></div>
+          <span class="recipe-badge">🍵 Drink</span>
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-name">Vanilla Iced Matcha Latte</div>
+          <div class="recipe-meta-row"><span>180 kcal</span><span class="meta-dot"></span><span>5 min</span></div>
+          <a href="home.html" class="recipe-action">View →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how-section" id="how">
+    <div class="how-inner">
+      <div>
+        <div class="section-label reveal">Simple process</div>
+        <h2 class="section-title reveal" data-delay="1">Ready to eat in<br><em>five steps</em></h2>
+
+        <div class="how-steps">
+          <div class="how-step reveal" data-delay="1">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h3>Create Your Profile</h3>
+              <p>Set your diet type (veg / non-veg), fitness goals, and personal preferences. Takes under 2 minutes.</p>
+            </div>
+          </div>
+          <div class="how-step reveal" data-delay="2">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h3>Explore Recipes</h3>
+              <p>Browse curated quick recipes filtered to your taste. Search by ingredient, time, or calorie count.</p>
+            </div>
+          </div>
+          <div class="how-step reveal" data-delay="3">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h3>Build Your Meal Plan</h3>
+              <p>Drag recipes into your weekly planner. We auto-calculate your nutrition totals for every day.</p>
+            </div>
+          </div>
+          <div class="how-step reveal" data-delay="4">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <h3>Track Your Budget</h3>
+              <p>Log grocery expenses, see where your money goes, and discover cost-saving meal swaps.</p>
+            </div>
+          </div>
+          <div class="how-step reveal" data-delay="5">
+            <div class="step-num">05</div>
+            <div class="step-content">
+              <h3>Cook & Enjoy</h3>
+              <p>Follow step-by-step recipes and enjoy every meal knowing it fits your goals perfectly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-visual reveal-right">
+        <img src="https://images.unsplash.com/photo-1543352634-99a5d50ae78e?w=700&q=80" alt="Cooking" class="how-img"
+          onerror="this.src='images/healthybowl.jpg'">
+        <div class="how-pill reveal" data-delay="3">
+          <div class="how-pill-title">Your weekly goal</div>
+          <div class="how-pill-sub">Nutrition target: 1,850 kcal/day</div>
+          <div class="how-pill-bar">
+            <div class="how-pill-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MEAL PLAN PREVIEW ── -->
+  <section class="meal-section" id="plans">
+    <div class="section-label reveal">Sample plan</div>
+    <h2 class="section-title reveal" data-delay="1">A week of <em>great eating</em></h2>
+
+    <div class="meal-grid">
+      <div class="meal-day reveal" data-delay="1">
+        <div class="meal-day-header">
+          <span class="meal-day-name">Monday</span>
+          <span class="meal-day-kcal">1,780 kcal</span>
+        </div>
+        <div class="meal-items">
+          <div class="meal-row"><span class="meal-emoji">🥣</span>
+            <div class="meal-info">
+              <div class="meal-name">Oat Berry Bowl</div>
+              <div class="meal-type">Breakfast</div>
+            </div><span class="meal-cal">340 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🥗</span>
+            <div class="meal-info">
+              <div class="meal-name">Greek Salad</div>
+              <div class="meal-type">Lunch</div>
+            </div><span class="meal-cal">420 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🍗</span>
+            <div class="meal-info">
+              <div class="meal-name">Lemon Herb Chicken</div>
+              <div class="meal-type">Dinner</div>
+            </div><span class="meal-cal">580 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🍎</span>
+            <div class="meal-info">
+              <div class="meal-name">Apple + Almond Butter</div>
+              <div class="meal-type">Snack</div>
+            </div><span class="meal-cal">200 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-day reveal" data-delay="2">
+        <div class="meal-day-header">
+          <span class="meal-day-name">Tuesday</span>
+          <span class="meal-day-kcal">1,820 kcal</span>
+        </div>
+        <div class="meal-items">
+          <div class="meal-row"><span class="meal-emoji">🥞</span>
+            <div class="meal-info">
+              <div class="meal-name">Banana Protein Pancakes</div>
+              <div class="meal-type">Breakfast</div>
+            </div><span class="meal-cal">380 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🌮</span>
+            <div class="meal-info">
+              <div class="meal-name">Turkey Taco Wraps</div>
+              <div class="meal-type">Lunch</div>
+            </div><span class="meal-cal">490 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🐟</span>
+            <div class="meal-info">
+              <div class="meal-name">Baked Salmon & Veggies</div>
+              <div class="meal-type">Dinner</div>
+            </div><span class="meal-cal">620 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🥜</span>
+            <div class="meal-info">
+              <div class="meal-name">Trail Mix</div>
+              <div class="meal-type">Snack</div>
+            </div><span class="meal-cal">180 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-day reveal" data-delay="3">
+        <div class="meal-day-header">
+          <span class="meal-day-name">Wednesday</span>
+          <span class="meal-day-kcal">1,760 kcal</span>
+        </div>
+        <div class="meal-items">
+          <div class="meal-row"><span class="meal-emoji">🍳</span>
+            <div class="meal-info">
+              <div class="meal-name">Avocado Egg Toast</div>
+              <div class="meal-type">Breakfast</div>
+            </div><span class="meal-cal">360 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🍲</span>
+            <div class="meal-info">
+              <div class="meal-name">Lentil Soup</div>
+              <div class="meal-type">Lunch</div>
+            </div><span class="meal-cal">380 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🍝</span>
+            <div class="meal-info">
+              <div class="meal-name">Pasta Primavera</div>
+              <div class="meal-type">Dinner</div>
+            </div><span class="meal-cal">540 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🍵</span>
+            <div class="meal-info">
+              <div class="meal-name">Iced Matcha Latte</div>
+              <div class="meal-type">Drink</div>
+            </div><span class="meal-cal">160 kcal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-day reveal" data-delay="4">
+        <div class="meal-day-header">
+          <span class="meal-day-name">Thursday</span>
+          <span class="meal-day-kcal">1,840 kcal</span>
+        </div>
+        <div class="meal-items">
+          <div class="meal-row"><span class="meal-emoji">🥤</span>
+            <div class="meal-info">
+              <div class="meal-name">Green Smoothie</div>
+              <div class="meal-type">Breakfast</div>
+            </div><span class="meal-cal">300 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🥙</span>
+            <div class="meal-info">
+              <div class="meal-name">Chicken Caesar Wrap</div>
+              <div class="meal-type">Lunch</div>
+            </div><span class="meal-cal">510 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🍛</span>
+            <div class="meal-info">
+              <div class="meal-name">Chickpea Curry</div>
+              <div class="meal-type">Dinner</div>
+            </div><span class="meal-cal">590 kcal</span>
+          </div>
+          <div class="meal-row"><span class="meal-emoji">🍇</span>
+            <div class="meal-info">
+              <div class="meal-name">Fruit & Yoghurt</div>
+              <div class="meal-type">Snack</div>
+            </div><span class="meal-cal">220 kcal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="cta-tag reveal">Start today — it's free</div>
+    <h2 class="cta-title reveal" data-delay="1">Your best meals<br>are <em>ahead of you</em></h2>
+    <p class="cta-sub reveal" data-delay="2">Join thousands of home cooks who've made healthy eating a habit, not a
+      chore.</p>
+    <a href="login.html" class="cta-btn reveal" data-delay="3">
+      Open TASTLY <span>→</span>
+    </a>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="brand-name">🥗 TASTLY</a>
+        <p>Quick, healthy recipes and meal planning tools designed for real life — not a cooking show.</p>
+      </div>
+      <div class="footer-col">
+        <h4>App</h4>
+        <a href="home.html">Home</a>
+        <a href="quick.html">Quick Recipes</a>
+        <a href="fitness.html">Fitness</a>
+        <a href="budget.html">Budget</a>
+      </div>
+      <div class="footer-col">
+        <h4>Plan</h4>
+        <a href="meal-plans.html">Meal Plans</a>
+        <a href="myplan.html">My Plan</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="ingredients.html">Ingredients</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="profile.html">My Profile</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TASTLY. Made with ❤️ for home cooks everywhere.</span>
+      <div class="footer-socials">
+        <a class="social-btn" title="Instagram">📸</a>
+        <a class="social-btn" title="Twitter">🐦</a>
+        <a class="social-btn" title="YouTube">▶️</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+
+
+
+</body>
+
+</html>

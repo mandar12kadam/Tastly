@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TASTLY — My Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ── Sidebar ─────────────────────────────────────── -->
+        <aside class="sidebar">
+            <a href="home.html" class="sidebar-logo">
+                <div class="logo-mini">
+                    <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini"
+                        onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\'logo-text-fallback\'>🥗</span>'">
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span></a>
+
+                <a href="about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <!-- ── Main ───────────────────────────────────────── -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by recipe or ingredient..."
+                        autocomplete="off">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link" title="Favorites">
+                        ❤️ Favorites <span id="favBadge" class="fav-badge">0</span>
+                    </a>
+                    <a href="profile.html" class="profile-btn" title="Profile">👨‍💼</a>
+                </div>
+            </header>
+            <section class="content-area">
+                <div class="profile-page">
+
+                    <!-- ── Hero Banner ──────────────────────── -->
+                    <div class="profile-hero">
+                        <div class="hero-bg"></div>
+
+                        <div class="hero-body">
+                            <!-- Avatar -->
+                            <div class="avatar-wrap">
+                                <div class="avatar" id="avatarInitials">?</div>
+                                <div class="avatar-ring"></div>
+                            </div>
+
+                            <!-- Identity -->
+                            <div class="hero-identity">
+                                <h1 id="profileName" class="hero-name">Loading…</h1>
+                                <p id="profileEmail" class="hero-email">—</p>
+                                <span id="profileDietBadge" class="diet-badge">—</span>
+                            </div>
+
+                            <!-- Quick stats row -->
+                            <div class="hero-stats">
+                                <div class="hstat">
+                                    <span class="hstat-num" id="favCount">—</span>
+                                    <span class="hstat-lbl">Favourites</span>
+                                </div>
+                                <div class="hstat-divider"></div>
+                                <div class="hstat">
+                                    <span class="hstat-num" id="mealCount">—</span>
+                                    <span class="hstat-lbl">Meal Plans</span>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Tab Bar ──────────────────────────── -->
+                    <div class="tab-bar">
+                        <button class="tab-btn active" data-tab="edit">
+                            <span class="tab-icon">✏️</span> Edit Profile
+                        </button>
+                        <button class="tab-btn" data-tab="security">
+                            <span class="tab-icon">🔒</span> Security
+                        </button>
+
+                    </div>
+
+                    <!-- ── Edit Profile Tab ─────────────────── -->
+                    <div class="tab-panel active" id="edit-tab">
+                        <div class="panel-card">
+                            <div class="panel-card-header">
+                                <h2 class="panel-title">Personal Information</h2>
+                                <p class="panel-sub">Update your name and dietary preference</p>
+                            </div>
+
+                            <form id="profileForm" class="profile-form" novalidate>
+                                <div class="field-grid">
+                                    <div class="field-group">
+                                        <label for="fullName">Full Name</label>
+                                        <input type="text" id="fullName" placeholder="Your full name" required
+                                            autocomplete="name">
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" placeholder="your@email.com" disabled>
+                                        <span class="field-hint">Email cannot be changed</span>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="dietPreference">Diet Preference</label>
+                                        <div class="select-wrap">
+                                            <select id="dietPreference">
+                                                <option value="vegetarian">🥦 Vegetarian</option>
+                                                <option value="non-vegetarian">🍗 Non-Vegetarian</option>
+                                            </select>
+                                            <span class="select-arrow">▾</span>
+                                        </div>
+                                    </div>
+                                    <div class="field-group field-group--full">
+                                        <label for="bio">About Me</label>
+                                        <textarea id="bio" rows="4"
+                                            placeholder="Tell us a bit about yourself — your favourite cuisine, cooking style…"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-save">
+                                        <span>Save Changes</span>
+                                    </button>
+                                    <button type="button" class="btn btn-logout" id="logoutBtn">
+                                        <span>Logout</span>
+                                    </button>
+                                    <script>
+                                        document.getElementById("logoutBtn").addEventListener("click", function () {
+                                            window.location.href = "login.html";   // change to your page
+                                        });
+                                    </script>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ── Security Tab ─────────────────────── -->
+                    <div class="tab-panel" id="security-tab">
+                        <div class="panel-card">
+                            <div class="panel-card-header">
+                                <h2 class="panel-title">Security Settings</h2>
+                                <p class="panel-sub">Manage your password and account safety</p>
+                            </div>
+
+                            <div class="security-list">
+                                <div class="security-row">
+                                    <div class="security-info">
+                                        <span class="security-icon">🔑</span>
+                                        <div>
+                                            <p class="security-label">Password</p>
+                                            <p class="security-meta">Last updated: unknown</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline" id="openPasswordModal">Change Password</button>
+                                </div>
+
+                                <div class="security-row danger-row">
+                                    <div class="security-info">
+                                        <span class="security-icon">🗑️</span>
+                                        <div>
+                                            <p class="security-label">Delete Account</p>
+                                            <p class="security-meta">Permanently remove all your data</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-danger-outline" id="deleteAccountBtn">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Preferences Tab ──────────────────── -->
+
+
+                </div><!-- /.profile-page -->
+            </section>
+
+
+        </main>
+    </div>
+
+    <!-- ── Toast ──────────────────────────────────────────── -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ── Password Modal ─────────────────────────────────── -->
+    <div id="passwordModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-hd">
+                <h2>Change Password</h2>
+                <button class="modal-close-btn" id="closePasswordModal">&times;</button>
+            </div>
+            <form id="passwordForm" class="modal-form" novalidate>
+                <div class="field-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" placeholder="Enter current password" required
+                        autocomplete="current-password">
+                </div>
+                <div class="field-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" placeholder="Min. 6 characters" required
+                        autocomplete="new-password">
+                </div>
+                <div class="field-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Repeat new password" required
+                        autocomplete="new-password">
+                </div>
+                <div class="modal-ft">
+                    <button type="button" class="btn btn-ghost" id="cancelPasswordBtn">Cancel</button>
+                    <button type="submit" class="btn btn-save">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

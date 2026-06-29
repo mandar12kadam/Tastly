@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+env/
+.venv/
+fastapi-env/
+backend/fastapi-env/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Database
+db.sqlite3
+
+# Environment variables
+.env

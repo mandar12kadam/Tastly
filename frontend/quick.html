@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASTLY — Quick Recipes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/quick.css">
+
+
+</head>
+
+<body>
+
+    <!-- Cursor badge -->
+    <div id="cursor-badge">
+        <span class="dot"></span>VIEW RECIPE<span class="dot"></span>
+    </div>
+
+    <div class="app-container">
+
+        <!-- ══ SIDEBAR ══ -->
+        <aside class="sidebar">
+            <a href="home.html" class="logo-mini">
+                <img src="../images/logo.png" alt="TASTLY" class="site-logo-mini"
+                    onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\'logo-fallback\'>🥗</span>'">
+            </a>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item"><span class="icon">🏠</span><span>Home</span></a>
+                <a href="quick.html" class="nav-item active"><span class="icon">⚡</span><span>Quick</span></a>
+                <a href="fitness.html" class="nav-item"><span class="icon">💪</span><span>Fitness</span></a>
+                <a href="budget.html" class="nav-item"><span class="icon">💰</span><span>Budget</span></a>
+                <a href="meal-plans.html" class="nav-item"><span class="icon">📋</span><span>Meal Plans</span></a>
+                <a href="about.html" class="nav-item"><span class="icon">ℹ️</span><span>About</span></a>
+            </nav>
+        </aside>
+
+        <!-- ══ MAIN ══ -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search recipes, ingredients, diet..."
+                        autocomplete="off">
+                </div>
+                <div class="header-actions">
+                    <a href="myplan.html" class="header-link">📋 My Plan</a>
+                    <a href="favorites.html" class="header-link">
+                        ❤️ Favorites <span id="favBadge" class="fav-badge">0</span>
+                    </a>
+                    <a href="profile.html" class="profile-btn">👨‍💼</a>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Quick <em>Recipes</em></h1>
+                    <p>Fresh from the kitchen — updated live by our team. Ready in 15–30 minutes.</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="vegetarian">🥦 Veg</button>
+                    <button class="filter-btn" data-filter="non-vegetarian">🍗 Non-Veg</button>
+                    <button class="filter-btn" data-filter="vegan">🌱 Vegan</button>
+                    <button class="filter-btn" data-filter="quick">⚡ Quick</button>
+                    <button class="filter-btn" data-filter="breakfast">🌅 Breakfast</button>
+                    <button class="filter-btn" data-filter="drink">🍵 Drinks</button>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="newest">Newest First</option>
+                        <option value="time-asc">Time: Low to High</option>
+                        <option value="time-desc">Time: High to Low</option>
+                        <option value="cal-asc">Calories: Low to High</option>
+                        <option value="name">A → Z</option>
+                    </select>
+                </div>
+
+                <div class="results-info" id="resultsInfo"></div>
+
+                <!-- List -->
+                <div class="recipes-list" id="recipesGrid">
+                    <div class="loader-state">
+                        <div class="spinner"></div>
+                        <div>Loading recipes from server...</div>
+                    </div>
+                </div>
+            </section>
+
+
+        </main>
+    </div>
+
+    <!-- ══ RECIPE MODAL ══ -->
+    <div id="recipeModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">×</button>
+            <div id="modalImgWrap"></div>
+            <div class="modal-body">
+                <h2 id="modalName"></h2>
+                <div class="modal-meta" id="modalMeta"></div>
+                <h3>Ingredients</h3>
+                <ul class="ingredient-list" id="modalIngredients"></ul>
+                <h3>Instructions</h3>
+                <ol class="instruction-list" id="modalInstructions"></ol>
+                <button class="modal-fav-btn" id="modalFavBtn">🤍 Save to Favorites</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/quick.js"></script>
+</body>
+
+</html>
